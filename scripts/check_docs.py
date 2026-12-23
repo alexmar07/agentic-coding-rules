@@ -22,7 +22,8 @@ def check(root: Path) -> list[str]:
     index = root / "AGENTS.md"
     guides = root / "docs" / "agents"
     indexed = set()
-    for path in [root / "README.md", index, *sorted((root / "docs").rglob("*.md"))]:
+    readmes = [root / "README.md", root / "README.it.md"]
+    for path in [*readmes, index, *sorted((root / "docs").rglob("*.md"))]:
         name = path.relative_to(root)
         if not path.is_file():
             errors.append(f"{name} is missing")

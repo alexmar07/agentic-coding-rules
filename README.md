@@ -1,101 +1,86 @@
 # Agentic Coding Rules
 
-Una base per affidare modifiche a un agente di sviluppo e verificarne il risultato. Il file [AGENTS.md](AGENTS.md) contiene le regole comuni e indirizza l’agente verso 18 guide. Ogni guida descrive quando usarla, che cosa controllare e come dimostrare il risultato.
+**English** · [Italiano](README.it.md)
 
-Il manuale è in inglese per consentirne il riuso nei repository. Questa guida all’adozione è in italiano.
+Use [AGENTS.md](AGENTS.md) to tell a coding agent how to make changes and verify the results. It links to 18 guides that explain when to apply a rule, what can go wrong and how to test the outcome.
 
-## Come usarlo in un altro progetto
+## Use the rules in another project
 
-Ogni progetto conserva la propria copia delle regole. Il clone di questa raccolta serve da sorgente per installazioni e aggiornamenti. I comandi seguenti presuppongono che `agentic-coding-rules` e `mio-progetto` siano cartelle vicine. Eseguili dalla cartella che le contiene, sostituendo `mio-progetto` con il nome effettivo.
+Each project keeps its own copy of the rules. Use a single clone of this repository to adopt the rules and check for updates. The examples below assume that `agentic-coding-rules` and `my-project` share a parent directory. Run the commands from that directory and replace `my-project` with your project’s directory name.
 
-### Prima adozione
+### First use
 
-Se hai già il clone delle regole, salta il primo comando. Se la cartella di destinazione è nuova, creala prima con `mkdir mio-progetto`.
+Skip the first command if you already have a clone. If the destination directory does not exist yet, create it with `mkdir my-project`.
 
 ```bash
 git clone https://github.com/alexmar07/agentic-coding-rules.git
-python3 agentic-coding-rules/scripts/adopt.py mio-progetto
+python3 agentic-coding-rules/scripts/adopt.py my-project
 ```
 
-Il secondo comando mostra un’anteprima. Per aggiungere i file mancanti esegui:
+The second command previews the changes. Add `--apply` to create the missing files.
 
 ```bash
-python3 agentic-coding-rules/scripts/adopt.py mio-progetto --apply
+python3 agentic-coding-rules/scripts/adopt.py my-project --apply
 ```
 
-Lo [script](scripts/adopt.py) richiede Python 3.10 o successivo e copia esclusivamente `AGENTS.md`, `docs/agents/` e `docs/templates/`. Lascia invariati il README, la cronologia Git, le dipendenze e ogni file già presente. Non installa skill e non esegue commit.
+The [adoption script](scripts/adopt.py) requires Python 3.10 or later. It copies only `AGENTS.md`, `docs/agents/` and `docs/templates/`. It leaves existing files, including your README, Git history and dependencies untouched. It does not install skills or create commits.
 
-| Esito | Azione |
+| Result | Meaning |
 | --- | --- |
-| `WOULD ADD` | L’anteprima elenca un file che manca nel progetto |
-| `ADDED` | Lo script ha creato il file |
-| `KEEP` | Il contenuto coincide già |
-| `REVIEW` | Il contenuto locale è diverso ed è rimasto intatto. Confronta le versioni e integra le parti utili |
+| `WOULD ADD` | The preview identified a missing file. |
+| `ADDED` | The script created the file. |
+| `KEEP` | The local file already matches the source. |
+| `REVIEW` | The local file differs. The script left it untouched. Compare the versions and merge the parts you need. |
 
-### Progetto già avviato
+### Existing projects
 
-Usa gli stessi comandi. Se `AGENTS.md` è indicato come `REVIEW`, integra nel file esistente le regole e i collegamenti pertinenti, mantenendo i comandi locali e le decisioni già approvate. Puoi chiedere all’agente:
+Run the same commands. If `AGENTS.md` appears under `REVIEW`, integrate the relevant rules and links into your existing file. Keep your local commands and approved decisions. Here’s a prompt you can use with your agent.
 
-> Confronta il nostro AGENTS.md con quello in ../agentic-coding-rules. Integra le regole mancanti e i riferimenti alle guide applicabili. Preserva architettura, comandi, tracker, etichette e documentazione di dominio esistenti. Mantieni una sola sezione Agent skills. Mostrami il diff e le eventuali incompatibilità prima del commit.
+> Compare our AGENTS.md with the one in ../agentic-coding-rules. Add missing rules and links to the relevant guides. Preserve our architecture, commands, tracker, labels and domain documentation. Keep a single Agent skills section. Show me the diff and flag any conflicts before committing.
 
-Usa il [profilo di progetto](docs/templates/project-profile.md) per annotare stack, comandi di verifica e vincoli locali. Controlla il diff e anche i file nuovi con `git status --short` prima di versionarli. Se adotti soltanto alcune guide, conserva le loro dipendenze e aggiorna i rimandi.
+Use the [project profile](docs/templates/project-profile.md) to record your stack, verification commands and local constraints. Review the diff and check for new files with `git status --short` before committing. If you adopt only some guides, keep their dependencies and update the links.
 
-### Aggiornamenti successivi
+### Updates
 
-Aggiorna il clone con `git -C agentic-coding-rules pull --ff-only` dalla cartella comune. Ripeti l’anteprima e confronta le voci `REVIEW`. Le copie nei progetti restano indipendenti. Anche con `--apply` le modifiche a file già presenti richiedono un’integrazione manuale.
+From the common parent directory, run `git -C agentic-coding-rules pull --ff-only`. Preview the changes again and compare the files marked `REVIEW`. Each project keeps its own copy. Even with `--apply`, you merge changes to existing files manually.
 
-## Skill di Matt Pocock
+## Matt Pocock’s skills
 
-Le convenzioni per tracker, triage e documentazione del dominio seguono [Matt Pocock e la sua raccolta di skill](https://github.com/mattpocock/skills). Il [setup originale](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) configura ogni progetto. Le guide di questa raccolta sono adattamenti operativi, utilizzabili anche senza il plugin.
+The conventions for issue tracking, triage and domain documentation follow [Matt Pocock’s skills](https://github.com/mattpocock/skills). The [original setup skill](https://github.com/mattpocock/skills/blob/main/skills/engineering/setup-matt-pocock-skills/SKILL.md) configures those conventions for each project. You can also use the guides in this collection independently.
 
-| Documento locale | Scelta per il progetto |
+| Local document | Project decision |
 | --- | --- |
-| [issue-tracker.md](docs/agents/issue-tracker.md) | Dove salvare specifiche e ticket, per esempio GitHub Issues oppure file in `.scratch/` |
-| [triage-labels.md](docs/agents/triage-labels.md) | Come mappare i cinque ruoli di triage sulle etichette effettive |
-| [domain.md](docs/agents/domain.md) | Dove trovare glossario e decisioni architetturali |
+| [issue-tracker.md](docs/agents/issue-tracker.md) | Where to keep specifications and tickets, such as GitHub Issues or files under `.scratch/` |
+| [triage-labels.md](docs/agents/triage-labels.md) | How the five triage roles map to the labels your team uses |
+| [domain.md](docs/agents/domain.md) | Where to find the glossary and architecture decisions |
 
-### Installazione facoltativa con Codex CLI
+See the [skills guide](docs/agents/matt-pocock.md) for an example workflow from specification to review.
 
-Se le skill sono già disponibili, passa alla configurazione del progetto. Altrimenti, i comandi indicati da Matt Pocock per Codex sono:
+## Choose the right guides
 
-```bash
-codex plugin marketplace add mattpocock/skills
-codex plugin add mattpocock-skills@mattpocock
-```
-
-Apri una nuova sessione di Codex nella radice di **mio-progetto**. Usa `/skills` o digita `$` per selezionare `setup-matt-pocock-skills`. Per una prima configurazione con ticket locali puoi scrivere:
-
-> Configura questo repository con setup-matt-pocock-skills. Usa file Markdown in .scratch/ per specifiche e ticket, i cinque ruoli standard se triage è installata, GLOSSARY.md e docs/adr/ per il dominio. Mostrami prima le modifiche e conserva le nostre regole di sviluppo.
-
-Se il progetto è già configurato, verifica le scelte esistenti. Il setup può modificare `CLAUDE.md` se presente e creare etichette remote con alcuni tracker. Controlla la destinazione prima di confermare. Per gli altri client usa le [istruzioni di Matt Pocock](https://github.com/mattpocock/skills#installation-30-second-setup). Per il flusso da specifica a revisione consulta la [guida alle skill](docs/agents/matt-pocock.md).
-
-**Verifica senza scritture.** Chiedi all’agente «Indica le istruzioni attive, il percorso dei ticket, l’etichetta per il lavoro pronto, il glossario e il comando di test. Cita le fonti e segnala le skill disponibili senza modificare file».
-
-## Come scegliere le guide
-
-| Se devi cambiare… | Parti da… | Prova decisiva |
+| When changing… | Start with… | What to verify |
 | --- | --- | --- |
-| Un elenco aggiornato in tempo reale | [Frontend](docs/agents/frontend.md) | Una risposta vecchia non ripristina lo stato precedente |
-| Una coda o una pipeline | [Concorrenza](docs/agents/concurrency.md) e [pipeline](docs/agents/pipelines.md) | Il vecchio worker non sovrascrive il nuovo e le dipendenze si risolvono |
-| Un calcolo o un trasferimento | [Importi](docs/agents/financial-correctness.md) e [date](docs/agents/temporal-consistency.md) | Righe, totale ed esportazione coincidono nello stesso perimetro |
-| Un agente che propone azioni | [Governance](docs/agents/ai-governance.md) e [valutazione](docs/agents/experiments.md) | Una proposta formalmente valida può fallire se indica la destinazione sbagliata |
-| Una modifica su più moduli | [Eventi](docs/agents/domain-events.md) e [revisione](docs/agents/review.md) | Dopo un’interruzione il risultato coincide con il ricalcolo completo |
+| A live list | [Frontend](docs/agents/frontend.md) | A late response cannot restore an older state. |
+| A queue or pipeline | [Concurrency](docs/agents/concurrency.md) and [pipelines](docs/agents/pipelines.md) | A stale worker cannot overwrite newer progress, and waiting stages resume when their dependencies are ready. |
+| A calculation or transfer | [Money](docs/agents/financial-correctness.md) and [dates](docs/agents/temporal-consistency.md) | Line items, totals and exports agree for the same scope. |
+| An agent that proposes actions | [Governance](docs/agents/ai-governance.md) and [evaluation](docs/agents/experiments.md) | A well-formed proposal can still fail if it names the wrong target. |
+| Several modules | [Events](docs/agents/domain-events.md) and [review](docs/agents/review.md) | After an interruption, the result matches a full recomputation. |
 
-L’indice completo si trova in [AGENTS.md](AGENTS.md). I modelli disponibili coprono [profilo](docs/templates/project-profile.md), [ticket](docs/templates/issue.md), [decisione architetturale](docs/templates/adr.md) e [revisione](docs/templates/review.md).
+See [AGENTS.md](AGENTS.md) for the full index. Templates cover the [project profile](docs/templates/project-profile.md), [issue](docs/templates/issue.md), [architecture decision](docs/templates/adr.md) and [review](docs/templates/review.md).
 
-## Esempio di richiesta
+## Example request
 
-> Correggi il caso in cui una riga completata torna in corso dopo il cambio di pagina. Riproduci la sequenza con risposte controllate, verifica che il test fallisca prima della modifica e controlla anche il comportamento del polling. Riporta cosa hai eseguito e cosa resta da verificare.
+> Fix the bug where a completed row returns to “in progress” after a page change. Reproduce the sequence with controlled responses, confirm the test fails before the fix and check the polling behaviour. Report what you ran and what remains unverified.
 
-## Verifica di questo repository
+## Verify this repository
 
-Dalla radice esegui entrambi i controlli con Python 3.10 o successivo. Usano la sola libreria standard.
+Run both checks from the repository root with Python 3.10 or later. They use only the standard library.
 
 ```bash
 python3 scripts/check_docs.py
 python3 scripts/test_adopt.py
 ```
 
-Il primo controlla l’indice delle guide, i collegamenti Markdown locali in linea e i blocchi di codice. Il secondo prova l’anteprima, l’adozione ripetuta e la conservazione dei file locali in cartelle temporanee.
+The first checks the guide index, inline local Markdown links and code fences. The second uses temporary directories to test previews, repeated adoption and preservation of local files.
 
-Nel progetto che adotta queste regole, le prove di correttezza dipendono dai test e dalla CI del progetto stesso.
+Use the destination project’s own tests and CI to verify changes to its code.
