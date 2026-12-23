@@ -2,6 +2,10 @@
 
 Use when adding a business concept, changing a shared contract or resolving inconsistent rules.
 
+## Find the active vocabulary
+
+Follow [Matt Pocock’s domain documentation convention](matt-pocock.md). For one context, consult `GLOSSARY.md` and the relevant decisions under `docs/adr/`. If `GLOSSARY-MAP.md` exists, use it to find the relevant context glossaries and check local decisions such as `src/<context>/docs/adr/`. Follow any locations the project has explicitly chosen. Missing files need no scaffolding until a real term or decision needs recording.
+
 ## Establish ownership
 
 Use one term for one meaning inside a bounded context. Record the owner, definition, unit, lifecycle and a concrete example for ambiguous concepts. Distinguish an event from its current projection and a requested action from its verified effect. Map vocabulary explicitly at context boundaries.

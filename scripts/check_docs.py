@@ -13,7 +13,7 @@ REQUIRED = {
     "engineering", "testing", "concurrency", "performance", "review",
     "frontend", "data-integrity", "ai-governance", "experiments", "pipelines",
     "financial-correctness", "temporal-consistency", "domain-events",
-    "delivery", "issue-tracker", "triage-labels", "domain",
+    "delivery", "matt-pocock", "issue-tracker", "triage-labels", "domain",
 }
 
 
